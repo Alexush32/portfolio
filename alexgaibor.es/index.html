@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Gaibor Játiva — GenAI, Sistemas &amp; Diseño</title>
+  <meta name="description" content="Alex Gaibor Játiva (alexgaibor.es) — Adopción de IA Generativa, Google Cloud Platform, operaciones y diseño de producto digital." />
+  <meta property="og:title" content="Alex Gaibor Játiva — GenAI, Sistemas &amp; Diseño" />
+  <meta property="og:description" content="IA Generativa, Cloud, sistemas operativos y diseño web. Barcelona." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alexgaibor.es/" />
+
+  <!-- Favicon SVG limpio (AG en carbón + filo cobre) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141311'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23E29572' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Montserrat,Avenir Next,sans-serif' font-size='25' font-weight='800' fill='%23F2ECE4'%3EAG%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Montserrat (300-800 + itálica para acentos, 0% serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+/* ==========================================================================
+   ALEX GAIBOR — CARBÓN MATE + PAPEL + COBRE
+   Alternado 1 a 1 · Sticky Hero Curtain · Parallax Backdrop · Glass Cálido
+   ========================================================================== */
+
+:root {
+  --radius-btn: 12px;
+  --radius-card: 16px;
+  --radius-sm: 10px;
+  --ease-tactical: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* MODO OSCURO POR DEFECTO: band-primary = Carbón Mate, band-contrast = Papel */
+[data-theme="dark"] {
+  --header-bg: rgba(20, 19, 17, 0.82);
+  --header-ink: #F2ECE4;
+  --header-muted: #A39A8E;
+  --header-border: rgba(244, 238, 228, 0.11);
+  --header-accent: #E29572;
+  --page-bg: #141311;
+}
+
+[data-theme="dark"] .band-primary {
+  --bg: #141311;
+  --surface: #1E1C19;
+  --glass-bg: rgba(20, 19, 17, 0.78);
+  --glass-bg-hover: rgba(28, 26, 23, 0.88);
+  --glass-highlight: rgba(244, 238, 228, 0.10);
+  --border: rgba(244, 238, 228, 0.14);
+  --border-strong: rgba(244, 238, 228, 0.26);
+  --ink: #F5F0E8;
+  --muted: #CEC6BC;
+  --subtle: #9A9186;
+  --copper-1: #E59A78;
+  --copper-2: #B85A3E;
+  --gold: #D6AF72;
+  --copper-grad: linear-gradient(120deg, var(--copper-1) 0%, var(--copper-2) 100%);
+  --copper-edge: linear-gradient(135deg, var(--copper-1) 0%, rgba(214, 175, 114, 0.26) 50%, var(--border) 100%);
+  --wash: radial-gradient(60% 75% at 84% 16%, rgba(226, 149, 114, 0.18) 0%, rgba(214, 175, 114, 0.06) 46%, transparent 78%);
+  --parallax-bg:
+    linear-gradient(180deg, rgba(16, 15, 13, 0.72) 0%, rgba(16, 15, 13, 0.60) 50%, rgba(16, 15, 13, 0.76) 100%),
+    url('./bg-arch-dark.jpg');
+  --btn-shadow: 0 10px 26px rgba(184, 90, 62, 0.28);
+}
+
+[data-theme="dark"] .band-contrast {
+  --bg: #F6F2EA;
+  --surface: #ECE6DA;
+  --glass-bg: rgba(252, 250, 246, 0.68);
+  --glass-bg-hover: rgba(255, 253, 250, 0.86);
+  --glass-highlight: rgba(255, 255, 255, 0.82);
+  --border: rgba(28, 25, 23, 0.11);
+  --border-strong: rgba(28, 25, 23, 0.22);
+  --ink: #1C1917;
+  --muted: #5A534B;
+  --subtle: #787066;
+  --copper-1: #C26341;
+  --copper-2: #8E3D27;
+  --gold: #BC8F50;
+  --copper-grad: linear-gradient(120deg, var(--copper-1) 0%, var(--copper-2) 100%);
+  --copper-edge: linear-gradient(135deg, var(--copper-1) 0%, rgba(188, 143, 80, 0.30) 52%, var(--border) 100%);
+  --wash: radial-gradient(62% 76% at 86% 14%, rgba(194, 99, 65, 0.14) 0%, rgba(188, 143, 80, 0.06) 45%, transparent 76%);
+  --btn-shadow: 0 10px 24px rgba(142, 61, 39, 0.18);
+}
+
+/* MODO CLARO: invierte limpiamente band-primary = Papel, band-contrast = Carbón Mate */
+[data-theme="light"] {
+  --header-bg: rgba(246, 242, 234, 0.84);
+  --header-ink: #1C1917;
+  --header-muted: #5A534B;
+  --header-border: rgba(28, 25, 23, 0.11);
+  --header-accent: #C26341;
+  --page-bg: #F6F2EA;
+}
+
+[data-theme="light"] .band-primary {
+  --bg: #F6F2EA;
+  --surface: #ECE6DA;
+  --glass-bg: rgba(252, 250, 246, 0.82);
+  --glass-bg-hover: rgba(255, 253, 250, 0.92);
+  --glass-highlight: rgba(255, 255, 255, 0.86);
+  --border: rgba(28, 25, 23, 0.12);
+  --border-strong: rgba(28, 25, 23, 0.24);
+  --ink: #1C1917;
+  --muted: #4A433C;
+  --subtle: #6E665D;
+  --copper-1: #BA5A39;
+  --copper-2: #8E3D27;
+  --gold: #BC8F50;
+  --copper-grad: linear-gradient(120deg, var(--copper-1) 0%, var(--copper-2) 100%);
+  --copper-edge: linear-gradient(135deg, var(--copper-1) 0%, rgba(188, 143, 80, 0.30) 52%, var(--border) 100%);
+  --wash: radial-gradient(62% 76% at 86% 14%, rgba(194, 99, 65, 0.15) 0%, rgba(188, 143, 80, 0.06) 45%, transparent 76%);
+  --parallax-bg:
+    linear-gradient(180deg, rgba(246, 242, 234, 0.72) 0%, rgba(246, 242, 234, 0.56) 50%, rgba(246, 242, 234, 0.74) 100%),
+    url('./bg-arch-light.jpg');
+  --btn-shadow: 0 10px 24px rgba(142, 61, 39, 0.18);
+}
+
+[data-theme="light"] .band-contrast {
+  --bg: #161513;
+  --surface: #201E1B;
+  --glass-bg: rgba(22, 20, 18, 0.78);
+  --glass-bg-hover: rgba(30, 27, 24, 0.88);
+  --glass-highlight: rgba(244, 238, 228, 0.10);
+  --border: rgba(244, 238, 228, 0.14);
+  --border-strong: rgba(244, 238, 228, 0.26);
+  --ink: #F5F0E8;
+  --muted: #CEC6BC;
+  --subtle: #9A9186;
+  --copper-1: #E59A78;
+  --copper-2: #B85A3E;
+  --gold: #D6AF72;
+  --copper-grad: linear-gradient(120deg, var(--copper-1) 0%, var(--copper-2) 100%);
+  --copper-edge: linear-gradient(135deg, var(--copper-1) 0%, rgba(214, 175, 114, 0.26) 50%, var(--border) 100%);
+  --wash: radial-gradient(60% 75% at 84% 16%, rgba(226, 149, 114, 0.18) 0%, rgba(214, 175, 114, 0.06) 46%, transparent 78%);
+  --btn-shadow: 0 10px 26px rgba(184, 90, 62, 0.28);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Montserrat', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--page-bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.accent-italic {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--copper-1);
+}
+
+/* Superficie Glass traslúcida cálida */
+.glass-surface {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: var(--header-bg);
+  color: var(--header-ink);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  border-bottom: 1px solid var(--header-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 1rem;
+}
+
+/* Marca bold, sin espaciado exagerado, con toque cobre */
+.brand {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--header-ink);
+  white-space: nowrap;
+}
+
+.brand-accent {
+  color: var(--header-accent);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.55rem;
+}
+
+.nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--header-muted);
+  transition: color 220ms ease;
+}
+
+/* Línea pasante direccional (entra por izquierda, sale por derecha) */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--header-accent) 0%, #D6AF72 100%);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 340ms var(--ease-tactical);
+}
+
+.nav-links a:hover {
+  color: var(--header-ink);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.nav-links a.is-active {
+  color: var(--header-accent);
+  font-weight: 600;
+}
+
+.nav-links a.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.mobile-drawer-nav a.is-active {
+  color: var(--header-accent);
+  font-weight: 600;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.icon-btn,
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 36px;
+  padding: 0 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--header-border);
+  background-color: rgba(128, 120, 110, 0.08);
+  color: var(--header-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.icon-btn:hover,
+.mobile-menu-btn:hover {
+  border-color: var(--header-accent);
+  color: var(--header-accent);
+}
+
+.icon-btn > svg,
+.mobile-menu-btn > svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lang-code {
+  letter-spacing: 0.04em;
+}
+
+.flag-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.flag-svg {
+  width: 19px;
+  height: 13px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(128, 120, 110, 0.28);
+  display: block;
+}
+
+/* ==========================================================================
+   TRANSICIÓN DIAGONAL DE TEMA (VIEW TRANSITIONS API + FALLBACK SUAVE)
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 640ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation-name: diagonalThemeSweep;
+}
+
+@keyframes diagonalThemeSweep {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 0);
+  }
+  to {
+    clip-path: polygon(0 0, 210% 0, 0 210%);
+  }
+}
+
+.theme-fading,
+.theme-fading .site-header,
+.theme-fading .hero,
+.theme-fading .section,
+.theme-fading .contact-section,
+.theme-fading .site-footer,
+.theme-fading .glass-surface {
+  transition: background-color 520ms ease, color 520ms ease, border-color 520ms ease !important;
+}
+
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: none; }
+
+.mobile-menu-btn {
+  display: none;
+  width: 36px;
+  padding: 0;
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--header-border);
+  padding: 0.75rem 0 1.25rem;
+}
+
+.mobile-drawer.open {
+  display: block;
+}
+
+.mobile-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mobile-drawer-nav a {
+  padding: 0.65rem 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--header-ink);
+  border-bottom: 1px solid var(--header-border);
+}
+
+.mobile-drawer-nav a:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   HERO — STICKY CURTAIN PARALLAX
+   ========================================================================== */
+.hero {
+  position: sticky;
+  top: 68px;
+  z-index: 1;
+  background-color: var(--bg);
+  color: var(--ink);
+  padding: clamp(3.5rem, 8vw, 6.25rem) 0 clamp(4rem, 8vw, 6.25rem);
+  overflow: hidden;
+}
+
+.hero-warm-wash,
+.band-wash {
+  position: absolute;
+  inset: 0;
+  background: var(--wash);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-parallax-inner {
+  will-change: transform, opacity;
+  transition: opacity 120ms linear;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.78fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper-1);
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2.35rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.hero-role {
+  font-size: clamp(1.12rem, 2.2vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--ink);
+  margin-bottom: 1.15rem;
+  max-width: 34ch;
+}
+
+.hero-desc {
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--muted);
+  max-width: 48ch;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.35rem;
+}
+
+/* Botones más redondeados (12px) */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 200ms var(--ease-tactical), box-shadow 200ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.btn-primary svg,
+.btn-secondary svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background: var(--copper-grad);
+  color: #FAF8F5;
+  box-shadow: var(--btn-shadow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.btn-secondary {
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background-color: var(--glass-bg-hover);
+  border-color: var(--copper-1);
+  color: var(--copper-1);
+}
+
+.hero-sublinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.link-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 2px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.link-editorial svg,
+.contact-links a svg,
+.footer-col a svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.inline-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.link-editorial:hover {
+  color: var(--copper-1);
+  border-color: var(--copper-1);
+}
+
+.hero-photo-wrap {
+  width: 100%;
+  max-width: 360px;
+  justify-self: end;
+}
+
+.photo-frame-accent {
+  padding: 1.5px;
+  border-radius: 18px;
+  background: var(--copper-edge);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.photo-inner {
+  position: relative;
+  border-radius: 16.5px;
+  overflow: hidden;
+  background-color: var(--surface);
+  aspect-ratio: 4 / 5;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.photo-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface);
+}
+
+.monogram {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--copper-1);
+}
+
+/* ==========================================================================
+   CURTAIN STACK + ALTERNATING SECTIONS + PARALLAX BACKDROP
+   ========================================================================== */
+.curtain-stack {
+  position: relative;
+  z-index: 10;
+}
+
+.curtain-lead {
+  border-top-left-radius: 26px;
+  border-top-right-radius: 26px;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.section {
+  position: relative;
+  background-color: var(--bg);
+  color: var(--ink);
+  padding: clamp(4rem, 8vw, 6.25rem) 0;
+  overflow: hidden;
+}
+
+/* Fondo parallax fijo arquitectónico en Casos y Contacto */
+.parallax-backdrop {
+  background: var(--parallax-bg);
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.section-head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--ink);
+  max-width: 24ch;
+}
+
+.section-lead {
+  margin-top: 0.75rem;
+  font-size: 0.96rem;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+/* ==========================================================================
+   ENFOQUE (3 COLUMNAS EDITORIALES ABIERTAS, SIN ENVOLTORIO)
+   ========================================================================== */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.pillar-col {
+  padding: 1.5rem 0 0.25rem;
+  border-top: 1px solid var(--border-strong);
+  transition: border-color 200ms ease, transform 220ms var(--ease-tactical);
+}
+
+.pillar-col:hover {
+  border-top-color: var(--copper-1);
+}
+
+.pillar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+  color: var(--copper-1);
+}
+
+.pillar-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pillar-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.65rem;
+}
+
+.pillar-desc {
+  font-size: 0.91rem;
+  color: var(--muted);
+  line-height: 1.62;
+}
+
+/* ==========================================================================
+   CASOS (ACCORDIONS GLASS SOBRE PARALLAX FIJO)
+   ========================================================================== */
+.cases-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.case-item {
+  border-radius: var(--radius-card);
+  transition: transform 220ms var(--ease-tactical);
+}
+
+.case-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 12px 30px rgba(0, 0, 0, 0.20);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.case-item.is-open .case-card {
+  border-color: rgba(226, 149, 114, 0.45);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 16px 38px rgba(0, 0, 0, 0.28);
+}
+
+.case-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.3rem 1.5rem;
+  text-align: left;
+}
+
+.case-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.case-context {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--copper-1);
+}
+
+.case-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.case-toggle-label {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.case-body {
+  display: none;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.case-item.is-open .case-body {
+  display: block;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+}
+
+.case-block-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--copper-1);
+  margin-bottom: 0.4rem;
+}
+
+.case-block p {
+  font-size: 0.89rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   PROYECTOS PERSONALES (RETÍCULA EDITORIAL ABIERTA, SIN ENVOLTORIO)
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3rem) clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-tag-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--copper-1);
+  flex-shrink: 0;
+}
+
+.project-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--copper-1);
+}
+
+.project-status {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--subtle);
+}
+
+.project-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.45rem;
+}
+
+.project-desc {
+  font-size: 0.89rem;
+  color: var(--muted);
+  line-height: 1.58;
+}
+
+.project-link {
+  align-self: flex-start;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid var(--copper-1);
+  padding-bottom: 2px;
+  transition: color 180ms ease;
+}
+
+.project-link:hover {
+  color: var(--copper-1);
+}
+
+/* ==========================================================================
+   TRAYECTORIA
+   ========================================================================== */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.45rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.timeline-row:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.timeline-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.timeline-date {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.timeline-loc {
+  font-size: 0.8rem;
+  color: var(--subtle);
+}
+
+.timeline-role {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.timeline-company {
+  font-size: 0.86rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--copper-1);
+  margin-bottom: 0.55rem;
+}
+
+.timeline-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.prev-exp-wrap {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.prev-exp-row {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.prev-exp-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0 3px;
+  border-bottom: 1px solid rgba(229, 154, 120, 0.45);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--copper-1);
+  text-align: left;
+  transition: opacity 180ms ease, border-color 180ms ease;
+}
+
+.prev-exp-link:hover {
+  opacity: 0.85;
+  border-bottom-color: var(--copper-1);
+}
+
+.prev-exp-icon {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.prev-exp-body {
+  display: none;
+  margin-top: 1.5rem;
+}
+
+.prev-exp-wrap.is-open .prev-exp-body {
+  display: block;
+}
+
+/* ==========================================================================
+   STACK & CREDENCIALES (RETÍCULA ABIERTA, SIN ENVOLTORIO)
+   ========================================================================== */
+.stack-grid,
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.stack-col {
+  padding: 0.25rem 0;
+}
+
+.stack-heading,
+.credentials-heading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--copper-1);
+  margin-bottom: 0.9rem;
+}
+
+.stack-list,
+.credentials-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.stack-list strong,
+.credentials-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.credentials-grid {
+  margin-top: 2.35rem;
+  padding-top: 2.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.cred-sub {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--subtle);
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   CONTACTO & FOOTER VISTOSO
+   ========================================================================== */
+.contact-section {
+  position: relative;
+  color: var(--ink);
+  padding: clamp(4rem, 8vw, 6.25rem) 0 clamp(3rem, 6vw, 4.5rem);
+}
+
+.contact-band-accent {
+  border-radius: 20px;
+}
+
+.contact-band {
+  border-radius: 20px;
+  border: 1px solid rgba(226, 149, 114, 0.38);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 18px 44px rgba(0, 0, 0, 0.26);
+  padding: clamp(1.85rem, 4.5vw, 3.25rem);
+}
+
+.contact-head {
+  margin-bottom: 1.75rem;
+}
+
+.contact-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-email-link {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.copy-inline {
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.copy-inline:hover {
+  border-color: var(--copper-1);
+  color: var(--copper-1);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.75rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.contact-links a:hover {
+  color: var(--copper-1);
+}
+
+/* Footer compacto y elegante */
+.site-footer {
+  background-color: var(--bg);
+  color: var(--ink);
+  border-top: 1px solid var(--border);
+  padding: clamp(2.25rem, 4.5vw, 3rem) 0 1.85rem;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-wordmark {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 0.55rem;
+}
+
+.footer-tagline {
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.footer-col-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper-1);
+  margin-bottom: 0.35rem;
+}
+
+.footer-col a:hover {
+  color: var(--copper-1);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  padding-top: 1.5rem;
+  padding-right: 3.75rem;
+  font-size: 0.82rem;
+  color: var(--subtle);
+}
+
+.footer-human {
+  font-style: italic;
+}
+
+.footer-top-link {
+  font-weight: 600;
+  color: var(--copper-1);
+  transition: opacity 160ms ease;
+}
+
+.footer-top-link:hover {
+  opacity: 0.8;
+}
+
+/* Floating Back-to-Top Button */
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 70;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--header-bg);
+  color: var(--header-accent);
+  border: 1px solid var(--header-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 220ms ease, transform 220ms var(--ease-tactical), border-color 180ms ease, background-color 180ms ease;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  border-color: var(--header-accent);
+  transform: translateY(-2px);
+}
+
+.back-to-top svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================================================
+   REVEAL & ACCESSIBILITY
+   ========================================================================== */
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 520ms var(--ease-tactical), transform 520ms var(--ease-tactical);
+  transition-delay: var(--delay, 0ms);
+}
+
+.js-reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero { position: relative; top: auto; }
+  .parallax-backdrop { background-attachment: scroll; }
+  .js-reveal-ready .reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: inline-flex; }
+
+  .hero {
+    position: relative;
+    top: auto;
+  }
+
+  .parallax-backdrop {
+    background-attachment: scroll;
+  }
+
+  .curtain-lead {
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-photo-wrap {
+    max-width: 300px;
+    justify-self: start;
+  }
+
+  .pillars-grid,
+  .case-grid,
+  .projects-grid,
+  .stack-grid,
+  .credentials-grid,
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-row,
+  .prev-exp-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .prev-exp-spacer {
+    display: none;
+  }
+
+  .back-to-top {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HEADER                                                             -->
+  <!-- ===================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a id="brand-link" href="#top" class="brand" aria-label="Inicio — Alex Gaibor">
+          Alex <span class="brand-accent">Gaibor</span>
+        </a>
+
+        <div class="header-right">
+          <nav id="main-nav" class="nav-links" aria-label="Navegación principal">
+            <a href="#enfoque" data-i18n="nav.enfoque">Enfoque</a>
+            <a href="#casos" data-i18n="nav.casos">Casos</a>
+            <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
+            <a href="#trayectoria" data-i18n="nav.trayectoria">Trayectoria</a>
+            <a href="#stack" data-i18n="nav.stack">Stack</a>
+            <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+          </nav>
+
+          <div class="header-controls">
+            <button type="button" id="lang-toggle" class="icon-btn lang-btn" onclick="toggleLang()" aria-label="Cambiar idioma" title="ES / EN">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18"></path>
+                <path d="M12 3a14 14 0 0 1 0 18"></path>
+                <path d="M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+              <span id="lang-flag" class="flag-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 16" class="flag-svg">
+                  <rect width="24" height="16" rx="2" fill="#AA151B"></rect>
+                  <rect y="4" width="24" height="8" fill="#F1BF00"></rect>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" id="theme-toggle" class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema claro u oscuro" title="Claro / Oscuro">
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <button type="button" id="mobile-toggle" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav id="mobile-nav" class="mobile-drawer-nav" aria-label="Navegación móvil">
+          <a href="#enfoque" onclick="closeMobileMenu()" data-i18n="nav.enfoque">Enfoque</a>
+          <a href="#casos" onclick="closeMobileMenu()" data-i18n="nav.casos">Casos</a>
+          <a href="#proyectos" onclick="closeMobileMenu()" data-i18n="nav.proyectos">Proyectos</a>
+          <a href="#trayectoria" onclick="closeMobileMenu()" data-i18n="nav.trayectoria">Trayectoria</a>
+          <a href="#stack" onclick="closeMobileMenu()" data-i18n="nav.stack">Stack</a>
+          <a href="#contacto" onclick="closeMobileMenu()" data-i18n="nav.contacto">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO (STICKY CURTAIN PARALLAX · BAND A)                          -->
+    <!-- =================================================================== -->
+    <section id="hero-section" class="hero band-primary">
+      <div class="hero-warm-wash" aria-hidden="true"></div>
+      <div id="hero-inner" class="container hero-parallax-inner">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-kicker" data-i18n="hero.kicker">Barcelona · Híbrido / Remoto</div>
+
+            <h1 class="hero-title">Alex Gaibor Játiva</h1>
+
+            <p class="hero-role" data-i18n-html="hero.role">
+              IA Generativa, Cloud y <em class="accent-italic">adopción real</em> en operaciones.
+            </p>
+
+            <p class="hero-desc" data-i18n="hero.desc">
+              Conecto ingeniería en Google Cloud y GenAI con diseño visual y trabajo diario de equipos. De sistemas complejos a herramientas claras.
+            </p>
+
+            <div class="hero-actions">
+              <a id="hero-email-btn" href="mailto:info@alexgaibor.es" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-10 6L2 7"></path>
+                </svg>
+                <span data-i18n="hero.emailBtn">Enviar Email</span>
+              </a>
+
+              <a id="hero-wa-btn" href="https://wa.me/34618057946?text=Hola%20Alex%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener noreferrer" class="btn-secondary glass-surface">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                <span data-i18n="hero.waBtn">WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="hero-sublinks">
+              <a id="hero-cv-btn" href="./CV_Alex_Gaibor_ATS.pdf" download class="link-editorial" data-i18n="hero.cvBtn">
+                Descargar CV (PDF) ↓
+              </a>
+              <a href="https://www.linkedin.com/in/alex-gaibor" target="_blank" rel="noopener noreferrer" class="link-editorial">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                <span>LinkedIn ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-photo-wrap">
+            <div class="photo-frame-accent">
+              <div class="photo-inner">
+                <img id="hero-photo" src="./foto.jpg" class="hero-photo" alt="Alex Gaibor Játiva" onerror="showPhotoFallback()" />
+                <div id="photo-fallback" class="photo-fallback" aria-hidden="true">
+                  <span class="monogram">AG</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CONTENIDO QUE SUBE SOBRE EL HERO (CURTAIN WRAPPER)                  -->
+    <!-- =================================================================== -->
+    <div class="curtain-stack">
+
+      <!-- 3. ENFOQUE (BAND B · CLARO EN MODO OSCURO) -->
+      <section id="enfoque" class="section band-contrast curtain-lead">
+        <div class="band-wash" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title" data-i18n-html="s1.title">
+              Criterio técnico, diseño y <em class="accent-italic">personas</em>.
+            </h2>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-col reveal" style="--delay: 0ms;">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2.5"></circle>
+                  <circle cx="5.5" cy="17.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="17.5" r="2.5"></circle>
+                  <path d="M10.8 7.2 6.8 15.2M13.2 7.2l4 8M8 17.5h8"></path>
+                </svg>
+              </div>
+              <h3 class="pillar-title" data-i18n="s1.p1.title">Adopción de GenAI</h3>
+              <p class="pillar-desc" data-i18n="s1.p1.desc">
+                Llevo sistemas multi-agente al trabajo diario con formación práctica, comunicación clara y cero fricción innecesaria.
+              </p>
+            </article>
+            <article class="pillar-col reveal" style="--delay: 80ms;">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+                  <path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"></path>
+                  <path d="m10 12 1.5 1.5 3-3"></path>
+                </svg>
+              </div>
+              <h3 class="pillar-title" data-i18n="s1.p2.title">Cloud &amp; Validación</h3>
+              <p class="pillar-desc" data-i18n="s1.p2.desc">
+                Prompting, grounding, testeo de APIs y operativa directa en GCP: Vertex AI, BigQuery, buckets y cuentas de servicio.
+              </p>
+            </article>
+            <article class="pillar-col reveal" style="--delay: 160ms;">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3.5" y="4" width="7.5" height="7" rx="1.5"></rect>
+                  <rect x="13" y="4" width="7.5" height="4.5" rx="1.5"></rect>
+                  <rect x="13" y="10.5" width="7.5" height="9.5" rx="1.5"></rect>
+                  <rect x="3.5" y="13" width="7.5" height="7" rx="1.5"></rect>
+                </svg>
+              </div>
+              <h3 class="pillar-title" data-i18n="s1.p3.title">Sistemas &amp; Producto</h3>
+              <p class="pillar-desc" data-i18n="s1.p3.desc">
+                Más de 7 años en operaciones (Konecta, UK e India) más diseño web, eventos y conversión de hojas de cálculo en apps con IA.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CASOS EN PRODUCCIÓN (BAND A · FONDO PARALLAX FIJO) -->
+      <section id="casos" class="section band-primary parallax-backdrop">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title" data-i18n-html="s2.title">
+              Casos en <em class="accent-italic">producción</em>.
+            </h2>
+          </div>
+
+          <div id="cases-container" class="cases-list reveal"></div>
+        </div>
+      </section>
+
+      <!-- 5. PROYECTOS PERSONALES (BAND B · CLARO EN MODO OSCURO) -->
+      <section id="proyectos" class="section band-contrast">
+        <div class="band-wash" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title" data-i18n-html="sProj.title">
+              Webs, diseño y <em class="accent-italic">construcción propia</em>.
+            </h2>
+            <p class="section-lead" data-i18n="sProj.lead">
+              Proyectos independientes de diseño web, identidad para eventos y herramientas creadas con IA.
+            </p>
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6. TRAYECTORIA (BAND A · OSCURO EN MODO OSCURO) -->
+      <section id="trayectoria" class="section band-primary">
+        <div class="band-wash" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title" data-i18n-html="s3.title">
+              De la operación a la <em class="accent-italic">IA</em>.
+            </h2>
+          </div>
+
+          <div id="timeline-main" class="timeline-list reveal"></div>
+
+          <div id="prev-exp-wrap" class="prev-exp-wrap reveal">
+            <div class="prev-exp-row">
+              <span class="prev-exp-spacer" aria-hidden="true"></span>
+              <button type="button" id="prev-exp-trigger" class="prev-exp-link" onclick="togglePrevExp()" aria-expanded="false">
+                <span id="prev-exp-label">Explorar trayectoria previa (2017 – 2024)</span>
+                <span id="prev-exp-icon" class="prev-exp-icon">↓</span>
+              </button>
+            </div>
+            <div class="prev-exp-body">
+              <div id="timeline-prev" class="prev-exp-inner"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. STACK & CREDENCIALES (BAND B · CLARO EN MODO OSCURO) -->
+      <section id="stack" class="section band-contrast">
+        <div class="band-wash" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title" data-i18n-html="s4.title">
+              Herramientas y <em class="accent-italic">base</em>.
+            </h2>
+          </div>
+
+          <div id="stack-grid" class="stack-grid"></div>
+
+          <div class="credentials-grid reveal">
+            <div>
+              <h3 class="credentials-heading" data-i18n="s4.certsTitle">Certificaciones</h3>
+              <ul class="credentials-list">
+                <li>Generative AI Leader Certification</li>
+                <li>Gen AI: Navigate the Landscape</li>
+                <li>Gen AI: Unlock Foundational Concepts</li>
+                <li>Gen AI: Beyond the Chatbot</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="credentials-heading" data-i18n="s4.eduTitle">Formación</h3>
+              <ul id="education-list" class="credentials-list"></ul>
+            </div>
+
+            <div>
+              <h3 class="credentials-heading" data-i18n="s4.langTitle">Idiomas</h3>
+              <ul id="languages-list" class="credentials-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CONTACTO + FOOTER VISTOSO (BAND A · PARALLAX FIJO DE CIERRE) -->
+      <section id="contacto" class="contact-section band-primary parallax-backdrop">
+        <div class="container">
+          <div class="contact-band-accent reveal">
+            <div class="contact-band glass-surface">
+              <div class="section-head contact-head">
+                <h2 class="section-title" data-i18n-html="s5.title">
+                  ¿Hablamos?
+                </h2>
+                <p class="section-lead" data-i18n="s5.lead">
+                  Disponible para proyectos de IA Generativa, operaciones y producto digital.
+                </p>
+              </div>
+
+              <div class="contact-cta-row">
+                <a href="mailto:info@alexgaibor.es" class="btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-10 6L2 7"></path>
+                  </svg>
+                  <span data-i18n="s5.emailBtn">Escribir por Email</span>
+                </a>
+
+                <a id="contact-wa-btn" href="https://wa.me/34618057946?text=Hola%20Alex%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener noreferrer" class="btn-secondary glass-surface">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                  </svg>
+                  <span data-i18n="s5.waBtn">WhatsApp</span>
+                </a>
+              </div>
+
+              <div class="contact-email-row">
+                <a href="mailto:info@alexgaibor.es" class="contact-email-link">info@alexgaibor.es</a>
+                <button type="button" id="copy-btn" class="copy-inline glass-surface" onclick="copyEmail()">Copiar email</button>
+              </div>
+
+              <div class="contact-links">
+                <a href="https://www.linkedin.com/in/alex-gaibor" target="_blank" rel="noopener noreferrer" class="inline-icon-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                  <span>linkedin.com/in/alex-gaibor ↗</span>
+                </a>
+                <a href="tel:+34618057946">+34 618 057 946</a>
+                <a href="./CV_Alex_Gaibor_ATS.pdf" download data-i18n="s5.cvEs">CV Español (PDF) ↓</a>
+                <a href="./CV_Alex_Gaibor_ATS_EN.pdf" download data-i18n="s5.cvEn">English Resume (PDF) ↓</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER VISTOSO -->
+      <footer class="site-footer band-primary">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand-block">
+              <div class="footer-wordmark">Alex <span class="brand-accent">Gaibor</span></div>
+              <p class="footer-tagline" data-i18n="footer.tagline">
+                IA Generativa, sistemas claros y dirección visual desde Barcelona.
+              </p>
+            </div>
+
+            <div class="footer-cols">
+              <div class="footer-col">
+                <span class="footer-col-title" data-i18n="footer.navTitle">Mapa</span>
+                <a href="#enfoque" data-i18n="nav.enfoque">Enfoque</a>
+                <a href="#casos" data-i18n="nav.casos">Casos</a>
+                <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
+                <a href="#trayectoria" data-i18n="nav.trayectoria">Trayectoria</a>
+                <a href="#stack" data-i18n="nav.stack">Stack</a>
+              </div>
+
+              <div class="footer-col">
+                <span class="footer-col-title" data-i18n="footer.directTitle">Directo</span>
+                <a href="mailto:info@alexgaibor.es">info@alexgaibor.es</a>
+                <a href="https://www.linkedin.com/in/alex-gaibor" target="_blank" rel="noopener noreferrer" class="inline-icon-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                  <span>LinkedIn ↗</span>
+                </a>
+                <a href="./CV_Alex_Gaibor_ATS.pdf" download data-i18n="s5.cvEs">CV Español (PDF) ↓</a>
+                <a href="./CV_Alex_Gaibor_ATS_EN.pdf" download data-i18n="s5.cvEn">English Resume (PDF) ↓</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© 2026 Alex Gaibor Játiva · alexgaibor.es</span>
+            <span data-i18n="footer.loc">Barcelona, España</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top" onclick="scrollToTop()" aria-label="Volver al inicio" title="Volver al inicio">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <script>
+const i18n = {
+  es: {
+    'meta.title': 'Alex Gaibor Játiva — GenAI, Sistemas & Diseño',
+    'aria.brand': 'Inicio — Alex Gaibor',
+    'aria.backTop': 'Volver al inicio',
+    'nav.enfoque': 'Enfoque',
+    'nav.casos': 'Casos',
+    'nav.proyectos': 'Proyectos',
+    'nav.trayectoria': 'Trayectoria',
+    'nav.stack': 'Stack',
+    'nav.contacto': 'Contacto',
+    'aria.mainNav': 'Navegación principal',
+    'aria.mobileNav': 'Navegación móvil',
+    'aria.langToggle': 'Cambiar idioma a inglés',
+    'aria.themeToggle': 'Cambiar tema claro u oscuro',
+    'aria.menuOpen': 'Abrir menú',
+    'aria.menuClose': 'Cerrar menú',
+    'hero.kicker': 'Barcelona · Híbrido / Remoto',
+    'hero.role': 'IA Generativa, Cloud y <em class="accent-italic">adopción real</em> en operaciones.',
+    'hero.desc': 'Conecto ingeniería en Google Cloud y GenAI con diseño visual y trabajo diario de equipos. De sistemas complejos a herramientas claras.',
+    'hero.emailBtn': 'Enviar Email',
+    'hero.waBtn': 'WhatsApp',
+    'hero.cvBtn': 'Descargar CV (PDF) ↓',
+    's1.title': 'Criterio técnico, diseño y <em class="accent-italic">personas</em>.',
+    's1.p1.title': 'Adopción de GenAI',
+    's1.p1.desc': 'Llevo sistemas multi-agente al trabajo diario con formación práctica, comunicación clara y cero fricción innecesaria.',
+    's1.p2.title': 'Cloud & Validación',
+    's1.p2.desc': 'Prompting, grounding, testeo de APIs y operativa directa en GCP: Vertex AI, BigQuery, buckets y cuentas de servicio.',
+    's1.p3.title': 'Sistemas & Producto',
+    's1.p3.desc': 'Más de 7 años en operaciones (Konecta, UK e India) más diseño web, eventos y conversión de hojas de cálculo en apps con IA.',
+    's2.title': 'Casos en <em class="accent-italic">producción</em>.',
+    'sProj.title': 'Webs, diseño y <em class="accent-italic">construcción propia</em>.',
+    'sProj.lead': 'Proyectos independientes de diseño web, identidad para eventos y herramientas creadas con IA.',
+    's3.title': 'De la operación a la <em class="accent-italic">IA</em>.',
+    's4.title': 'Herramientas y <em class="accent-italic">base</em>.',
+    's4.certsTitle': 'Certificaciones',
+    's4.eduTitle': 'Formación',
+    's4.langTitle': 'Idiomas',
+    's5.title': '¿Hablamos?',
+    's5.lead': 'Disponible para proyectos de IA Generativa, operaciones y producto digital.',
+    's5.emailBtn': 'Escribir por Email',
+    's5.waBtn': 'WhatsApp',
+    's5.cvEs': 'CV Español (PDF) ↓',
+    's5.cvEn': 'English Resume (PDF) ↓',
+    'copy.default': 'Copiar email',
+    'copy.done': 'Copiado ✓',
+    'case.open': 'Ver +',
+    'case.close': 'Cerrar −',
+    'prev.open': 'Explorar trayectoria previa (2017 – 2024)',
+    'prev.close': 'Ocultar trayectoria previa (2017 – 2024)',
+    'footer.tagline': 'IA Generativa, sistemas claros y dirección visual desde Barcelona.',
+    'footer.navTitle': 'Mapa',
+    'footer.directTitle': 'Directo',
+    'footer.loc': 'Barcelona, España'
+  },
+  en: {
+    'meta.title': 'Alex Gaibor Játiva — GenAI, Systems & Design',
+    'aria.brand': 'Home — Alex Gaibor',
+    'aria.backTop': 'Back to top',
+    'nav.enfoque': 'Approach',
+    'nav.casos': 'Cases',
+    'nav.proyectos': 'Projects',
+    'nav.trayectoria': 'Experience',
+    'nav.stack': 'Stack',
+    'nav.contacto': 'Contact',
+    'aria.mainNav': 'Main navigation',
+    'aria.mobileNav': 'Mobile navigation',
+    'aria.langToggle': 'Switch language to Spanish',
+    'aria.themeToggle': 'Toggle light or dark theme',
+    'aria.menuOpen': 'Open menu',
+    'aria.menuClose': 'Close menu',
+    'hero.kicker': 'Barcelona · Hybrid / Remote',
+    'hero.role': 'Generative AI, Cloud &amp; <em class="accent-italic">real adoption</em> in operations.',
+    'hero.desc': 'Bridging Google Cloud and GenAI execution with visual design and day-to-day team workflows. Turning complex systems into clear tools.',
+    'hero.emailBtn': 'Send Email',
+    'hero.waBtn': 'WhatsApp',
+    'hero.cvBtn': 'Download Resume (PDF) ↓',
+    's1.title': 'Technical rigor, design &amp; <em class="accent-italic">people</em>.',
+    's1.p1.title': 'GenAI Adoption',
+    's1.p1.desc': 'Bringing multi-agent systems into daily operations through hands-on training, clear communication, and low friction.',
+    's1.p2.title': 'Cloud & Validation',
+    's1.p2.desc': 'Prompting, grounding, API testing, and direct GCP operations: Vertex AI, BigQuery, buckets, and service accounts.',
+    's1.p3.title': 'Systems & Product',
+    's1.p3.desc': '7+ years in operations (Konecta, UK & India) alongside web design, events, and turning spreadsheet workflows into AI apps.',
+    's2.title': 'Cases in <em class="accent-italic">production</em>.',
+    'sProj.title': 'Websites, design &amp; <em class="accent-italic">independent builds</em>.',
+    'sProj.lead': 'Selected personal work across web design, event production, and custom AI-built apps.',
+    's3.title': 'From operations to <em class="accent-italic">AI</em>.',
+    's4.title': 'Tools &amp; <em class="accent-italic">foundation</em>.',
+    's4.certsTitle': 'Certifications',
+    's4.eduTitle': 'Education',
+    's4.langTitle': 'Languages',
+    's5.title': 'Let’s talk.',
+    's5.lead': 'Open to Generative AI, operations, and digital product projects.',
+    's5.emailBtn': 'Send Email',
+    's5.waBtn': 'WhatsApp',
+    's5.cvEs': 'Spanish CV (PDF) ↓',
+    's5.cvEn': 'English Resume (PDF) ↓',
+    'copy.default': 'Copy email',
+    'copy.done': 'Copied ✓',
+    'case.open': 'Open +',
+    'case.close': 'Close −',
+    'prev.open': 'Explore earlier experience (2017 – 2024)',
+    'prev.close': 'Hide earlier experience (2017 – 2024)',
+    'footer.tagline': 'Generative AI, clear systems, and visual direction from Barcelona.',
+    'footer.navTitle': 'Sitemap',
+    'footer.directTitle': 'Direct',
+    'footer.loc': 'Barcelona, Spain'
+  }
+};
+
+const casesData = [
+  {
+    es: {
+      title: 'Adopción de GenAI y sistemas multi-agente en operaciones',
+      context: 'Konecta · GenAI',
+      labels: ['Reto', 'Acción', 'Resultado'],
+      challenge: 'Integrar herramientas de IA Generativa en campañas activas sin frenar el ritmo diario.',
+      solution: 'Plan de adopción, formación práctica por perfiles y puente constante entre negocio e ingeniería.',
+      result: 'Uso real en el día a día y menor fricción en equipos multidisciplinares.'
+    },
+    en: {
+      title: 'GenAI & multi-agent rollout in live operations',
+      context: 'Konecta · GenAI',
+      labels: ['Challenge', 'Action', 'Outcome'],
+      challenge: 'Introducing Generative AI into active campaigns without slowing down daily output.',
+      solution: 'Hands-on training, rollout plan, and direct alignment between operations and engineering.',
+      result: 'Consistent daily usage and lower friction across multidisciplinary teams.'
+    }
+  },
+  {
+    es: {
+      title: 'Validación de IA, prompting y testeo de APIs en GCP',
+      context: 'Google Cloud · Vertex AI, BigQuery & Buckets',
+      labels: ['Reto', 'Acción', 'Resultado'],
+      challenge: 'Garantizar fiabilidad y grounding en producción junto a equipos técnicos internacionales.',
+      solution: 'Pruebas de comportamiento, ajuste de prompts, testeo de APIs y gestión directa en GCP.',
+      result: 'Detección temprana de fallos y entregas estables trabajando en inglés con UK e India.'
+    },
+    en: {
+      title: 'AI validation, prompting & API testing on GCP',
+      context: 'Google Cloud · Vertex AI, BigQuery & Buckets',
+      labels: ['Challenge', 'Action', 'Outcome'],
+      challenge: 'Ensuring model reliability and grounding before and during production releases.',
+      solution: 'Behavioral testing, prompt tuning, API verification, and hands-on GCP management.',
+      result: 'Earlier drift detection and steadier releases with engineering teams in the UK and India.'
+    }
+  },
+  {
+    es: {
+      title: 'Control operativo y cuadros de mando en campaña de alto volumen',
+      context: 'Aigües de Barcelona · Power BI, Jira & WFM',
+      labels: ['Reto', 'Acción', 'Resultado'],
+      challenge: 'Sostener SLAs diarios y detectar cuellos de botella en una operación exigente.',
+      solution: 'Paneles en Power BI y Excel avanzado, flujos en Jira, control WFM y liderazgo de equipo.',
+      result: 'Lectura clara del negocio para priorizar mejoras con datos reales.'
+    },
+    en: {
+      title: 'Operations control & dashboards in a high-volume campaign',
+      context: 'Aigües de Barcelona · Power BI, Jira & WFM',
+      labels: ['Challenge', 'Action', 'Outcome'],
+      challenge: 'Maintaining daily SLAs and spotting bottlenecks across a demanding operation.',
+      solution: 'Power BI and Excel dashboards, Jira workflows, real-time WFM, and team supervision.',
+      result: 'Clear operational visibility to prioritize process improvements with data.'
+    }
+  }
+];
+
+const projectsData = [
+  {
+    es: {
+      tag: 'Arte & Portfolio',
+      status: 'En curso',
+      title: 'Bellas Artes Laureano',
+      desc: 'Web galería para pintor y escultor con dirección visual sobria, fotografía real de taller y enfoque en encargos.',
+      url: 'https://40608388.servicio-online.net/bellasarteslaura/',
+      linkText: 'Ver web ↗'
+    },
+    en: {
+      tag: 'Art & Portfolio',
+      status: 'In progress',
+      title: 'Bellas Artes Laureano',
+      desc: 'Gallery website for a painter and sculptor featuring clean visual direction, studio photography, and commissions.',
+      url: 'https://40608388.servicio-online.net/bellasarteslaura/',
+      linkText: 'Visit site ↗'
+    }
+  },
+  {
+    es: {
+      tag: 'Comunidad & Contenido',
+      status: 'Publicado',
+      title: 'Iglesia El Gran Yo Soy',
+      desc: 'Diseño web completo, identidad gráfica, vídeo y material físico/digital para eventos y cursos.',
+      url: 'https://elgranyosoy.es/',
+      linkText: 'Ver web ↗'
+    },
+    en: {
+      tag: 'Community & Media',
+      status: 'Live',
+      title: 'Iglesia El Gran Yo Soy',
+      desc: 'Full website design, graphic identity, video production, and digital/print event materials.',
+      url: 'https://elgranyosoy.es/',
+      linkText: 'Visit site ↗'
+    }
+  },
+  {
+    es: {
+      tag: 'Funnels & E-commerce',
+      status: 'Publicado / En curso',
+      title: 'Seminarios BIT & Natural Power',
+      desc: 'Landings de eventos, pasarelas de checkout en WooCommerce/CartFlows y tienda D2C por planes.',
+      url: 'https://seminariosbit.es/bit-training/checkout-page/',
+      linkText: 'Ver checkout ↗'
+    },
+    en: {
+      tag: 'Funnels & E-commerce',
+      status: 'Live / In progress',
+      title: 'Seminarios BIT & Natural Power',
+      desc: 'Event landing pages, WooCommerce/CartFlows ticket checkouts, and tiered D2C product storefronts.',
+      url: 'https://seminariosbit.es/bit-training/checkout-page/',
+      linkText: 'View checkout ↗'
+    }
+  },
+  {
+    es: {
+      tag: 'Sistemas → Apps IA',
+      status: 'Antigravity',
+      title: 'De hojas de cálculo a apps funcionales',
+      desc: 'Conversión de sistemas propios en Excel/Google Sheets en aplicaciones rápidas con IA, como edición ágil de vídeo para eventos.',
+      url: '',
+      linkText: ''
+    },
+    en: {
+      tag: 'Systems → AI Apps',
+      status: 'Antigravity',
+      title: 'From spreadsheets to working apps',
+      desc: 'Turning interconnected Excel/Google Sheets workflows into fast AI-assisted apps, including quick event video editing.',
+      url: '',
+      linkText: ''
+    }
+  }
+];
+
+const mainTimeline = [
+  {
+    es: {
+      date: 'Jul. 2025 – Actualidad',
+      loc: 'Barcelona · Híbrido',
+      role: 'Campaign Success Navigator (GenAI)',
+      company: 'Konecta',
+      desc: 'Adopción de IA Generativa y sistemas multi-agente, validación técnica, prompting, testeo de APIs y operativa en GCP con equipos internacionales.'
+    },
+    en: {
+      date: 'Jul 2025 – Present',
+      loc: 'Barcelona · Hybrid',
+      role: 'Campaign Success Navigator (GenAI)',
+      company: 'Konecta',
+      desc: 'Generative AI and multi-agent adoption, behavioral validation, prompting, API testing, and GCP operations with international teams.'
+    }
+  },
+  {
+    es: {
+      date: 'Abr. 2025 – Jul. 2025',
+      loc: 'Barcelona · Híbrido',
+      role: 'Analista Operacional (Iberia)',
+      company: 'Konecta',
+      desc: 'Detección de casos de uso reales de IA Generativa en operaciones de Iberia orientados a eficiencia y productividad.'
+    },
+    en: {
+      date: 'Apr 2025 – Jul 2025',
+      loc: 'Barcelona · Hybrid',
+      role: 'Operational Analyst (Iberia)',
+      company: 'Konecta',
+      desc: 'Identified practical Generative AI use cases across Konecta Iberia operations to improve efficiency and productivity.'
+    }
+  },
+  {
+    es: {
+      date: 'Abr. 2024 – Abr. 2025',
+      loc: 'Barcelona · Híbrido',
+      role: 'Supervisor de Operaciones',
+      company: 'Konecta · Aigües de Barcelona',
+      desc: 'Dirección de equipos, control diario y análisis de KPIs en Power BI y Excel avanzado.'
+    },
+    en: {
+      date: 'Apr 2024 – Apr 2025',
+      loc: 'Barcelona · Hybrid',
+      role: 'Operations Supervisor',
+      company: 'Konecta · Aigües de Barcelona',
+      desc: 'Team leadership, daily operational control, and KPI reporting in Power BI and advanced Excel.'
+    }
+  }
+];
+
+const prevTimeline = [
+  {
+    es: {
+      date: 'Sept. 2023 – Abr. 2024',
+      loc: 'Barcelona',
+      role: 'Force / Conducción de Campaña (WFM)',
+      company: 'Konecta · Aigües de Barcelona',
+      desc: 'Control en tiempo real del flujo de voz y backoffice y gestión operativa de plantilla.'
+    },
+    en: {
+      date: 'Sep 2023 – Apr 2024',
+      loc: 'Barcelona',
+      role: 'Force / Workforce Management (WFM)',
+      company: 'Konecta · Aigües de Barcelona',
+      desc: 'Real-time voice and back-office traffic management and workforce scheduling.'
+    }
+  },
+  {
+    es: {
+      date: 'Jun. 2023 – Oct. 2023',
+      loc: 'Barcelona',
+      role: 'Gestor de Conocimientos',
+      company: 'Konecta · Aigües de Barcelona',
+      desc: 'Diseño de contenidos formativos y bases de conocimiento en WordPress y Excel.'
+    },
+    en: {
+      date: 'Jun 2023 – Oct 2023',
+      loc: 'Barcelona',
+      role: 'Knowledge Manager',
+      company: 'Konecta · Aigües de Barcelona',
+      desc: 'Built training content and internal knowledge bases using WordPress and Excel.'
+    }
+  },
+  {
+    es: {
+      date: 'Nov. 2022 – May. 2023',
+      loc: 'Barcelona',
+      role: 'Coordinador de Operaciones',
+      company: 'Konecta · Aigües de Barcelona',
+      desc: 'Acompañamiento diario de agentes orientado a calidad y cumplimiento de objetivos.'
+    },
+    en: {
+      date: 'Nov 2022 – May 2023',
+      loc: 'Barcelona',
+      role: 'Operations Coordinator',
+      company: 'Konecta · Aigües de Barcelona',
+      desc: 'Daily coaching and coordination of front-line teams to meet quality and service goals.'
+    }
+  },
+  {
+    es: {
+      date: 'Jul. 2019 – Nov. 2022',
+      loc: 'Barcelona',
+      role: 'Fraudes, Backoffice & Atención al Cliente',
+      company: 'Konecta',
+      desc: 'Gestión de fraudes en suministro de agua, resolución backoffice y atención telefónica.'
+    },
+    en: {
+      date: 'Jul 2019 – Nov 2022',
+      loc: 'Barcelona',
+      role: 'Fraud Specialist, Back-Office & Support',
+      company: 'Konecta',
+      desc: 'Specialized water-supply fraud management, back-office resolution, and phone support.'
+    }
+  },
+  {
+    es: {
+      date: 'Ene. 2017 – Actualidad',
+      loc: 'Remoto',
+      role: 'Diseño Web, Eventos & Apps',
+      company: 'Proyectos independientes',
+      desc: 'Webs en HTML5, CSS3 y WordPress, diseño visual y vídeo para eventos, y apps internas construidas con IA.'
+    },
+    en: {
+      date: 'Jan 2017 – Present',
+      loc: 'Remote',
+      role: 'Web Design, Events & Apps',
+      company: 'Independent projects',
+      desc: 'HTML5, CSS3, and WordPress sites, end-to-end event visuals and video, and custom AI-built apps.'
+    }
+  }
+];
+
+const stackColumns = [
+  {
+    es: {
+      title: 'IA & Google Cloud',
+      items: [
+        '<strong>Vertex AI</strong> &amp; Multi-Agente',
+        '<strong>BigQuery</strong> &amp; Cloud Storage',
+        'Cuentas de servicio y APIs',
+        '<strong>Prompt Engineering</strong> &amp; Grounding',
+        '<strong>Antigravity</strong> (Apps con IA)'
+      ]
+    },
+    en: {
+      title: 'AI & Google Cloud',
+      items: [
+        '<strong>Vertex AI</strong> &amp; Multi-Agent',
+        '<strong>BigQuery</strong> &amp; Cloud Storage',
+        'Service Accounts &amp; APIs',
+        '<strong>Prompt Engineering</strong> &amp; Grounding',
+        '<strong>Antigravity</strong> (AI Apps)'
+      ]
+    }
+  },
+  {
+    es: {
+      title: 'Datos, Web & Visual',
+      items: [
+        '<strong>Power BI</strong> &amp; Excel / Sheets',
+        '<strong>HTML5 / CSS3</strong> &amp; WordPress',
+        '<strong>Jira</strong> &amp; WFM',
+        'Diseño gráfico (Canva) y vídeo',
+        'Producción digital y física de eventos'
+      ]
+    },
+    en: {
+      title: 'Data, Web & Visual',
+      items: [
+        '<strong>Power BI</strong> &amp; Excel / Sheets',
+        '<strong>HTML5 / CSS3</strong> &amp; WordPress',
+        '<strong>Jira</strong> &amp; WFM',
+        'Graphic design (Canva) &amp; video',
+        'Digital &amp; print event production'
+      ]
+    }
+  },
+  {
+    es: {
+      title: 'Operaciones & Equipo',
+      items: [
+        '<strong>Gestión del cambio</strong>',
+        'Formación práctica (Upskilling)',
+        'Optimización de procesos',
+        '<strong>Equipos internacionales</strong> (UK e India)'
+      ]
+    },
+    en: {
+      title: 'Operations & Teams',
+      items: [
+        '<strong>Change Management</strong>',
+        'Practical Upskilling',
+        'Process Optimization',
+        '<strong>International Teams</strong> (UK &amp; India)'
+      ]
+    }
+  }
+];
+
+const educationData = {
+  es: [
+    { title: 'CFGS Diseño y Edición de Publicaciones Digitales e Impresas', school: 'Escola del Treball · Barcelona (2016 – 2018)' },
+    { title: 'Técnico Superior en Sistemas Audiovisuales', school: 'Universitat Pompeu Fabra (UPF) · Barcelona' }
+  ],
+  en: [
+    { title: 'Higher Diploma in Digital & Print Publication Design', school: 'Escola del Treball · Barcelona (2016 – 2018)' },
+    { title: 'Higher Technician in Audiovisual Systems', school: 'Universitat Pompeu Fabra (UPF) · Barcelona' }
+  ]
+};
+
+const languagesData = {
+  es: [
+    { name: 'Español', level: 'Nativo' },
+    { name: 'Catalán', level: 'Nativo' },
+    { name: 'Inglés', level: 'B2 — Uso profesional diario (UK e India)' }
+  ],
+  en: [
+    { name: 'Spanish', level: 'Native' },
+    { name: 'Catalan', level: 'Native' },
+    { name: 'English', level: 'B2 — Daily professional use (UK & India)' }
+  ]
+};
+
+let currentLang = 'es';
+const openCases = new Set([0]);
+let prevExpOpen = false;
+let mobileMenuOpen = false;
+
+function t(key) {
+  return (i18n[currentLang] && i18n[currentLang][key]) || '';
+}
+
+function renderCases() {
+  const container = document.getElementById('cases-container');
+  if (!container) return;
+
+  container.innerHTML = casesData.map((item, idx) => {
+    const c = item[currentLang];
+    const isOpen = openCases.has(idx);
+    return `
+      <article class="case-item ${isOpen ? 'is-open' : ''}">
+        <div class="case-card glass-surface">
+          <button type="button" class="case-trigger" onclick="toggleCase(${idx})" aria-expanded="${isOpen}">
+            <span class="case-head-text">
+              <span class="case-context">${c.context}</span>
+              <span class="case-title">${c.title}</span>
+            </span>
+            <span class="case-toggle-label">${isOpen ? t('case.close') : t('case.open')}</span>
+          </button>
+          <div class="case-body">
+            <div class="case-grid">
+              <div class="case-block">
+                <span class="case-block-label">${c.labels[0]}</span>
+                <p>${c.challenge}</p>
+              </div>
+              <div class="case-block">
+                <span class="case-block-label">${c.labels[1]}</span>
+                <p>${c.solution}</p>
+              </div>
+              <div class="case-block">
+                <span class="case-block-label">${c.labels[2]}</span>
+                <p>${c.result}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function toggleCase(idx) {
+  if (openCases.has(idx)) {
+    openCases.delete(idx);
+  } else {
+    openCases.add(idx);
+  }
+  renderCases();
+}
+
+const PROJECT_ICONS = [
+  // Arte & Portfolio (marco de galería)
+  `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path d="m21 16-5-5-6 6-3-3-4 4"></path></svg>`,
+  // Comunidad & Eventos (vídeo / producción)
+  `<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9.5 5 2.5-5 2.5z"></path></svg>`,
+  // Funnels & E-commerce (checkout / ticket)
+  `<svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9H7.5L5 3H2"></path><circle cx="9.5" cy="19.5" r="1.5"></circle><circle cx="17.5" cy="19.5" r="1.5"></circle></svg>`,
+  // Sistemas -> Apps IA (microchip / automatización)
+  `<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path></svg>`
+];
+
+function renderProjects() {
+  const grid = document.getElementById('projects-grid');
+  if (!grid) return;
+
+  grid.innerHTML = projectsData.map((item, idx) => {
+    const p = item[currentLang];
+    const iconSvg = PROJECT_ICONS[idx] || PROJECT_ICONS[0];
+    const linkHtml = p.url
+      ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="project-link">${p.linkText}</a>`
+      : '';
+    return `
+      <article class="project-card reveal is-visible" style="--delay: ${idx * 70}ms;">
+        <div>
+          <div class="project-top">
+            <span class="project-tag-wrap">
+              <span class="project-icon" aria-hidden="true">${iconSvg}</span>
+              <span class="project-tag">${p.tag}</span>
+            </span>
+            <span class="project-status">${p.status}</span>
+          </div>
+          <h3 class="project-title">${p.title}</h3>
+          <p class="project-desc">${p.desc}</p>
+        </div>
+        ${linkHtml}
+      </article>
+    `;
+  }).join('');
+}
+
+function renderTimelineRows(list) {
+  return list.map((item) => {
+    const r = item[currentLang];
+    return `
+      <article class="timeline-row">
+        <div class="timeline-meta">
+          <span class="timeline-date">${r.date}</span>
+          <span class="timeline-loc">${r.loc}</span>
+        </div>
+        <div>
+          <h3 class="timeline-role">${r.role}</h3>
+          <div class="timeline-company">${r.company}</div>
+          <p class="timeline-desc">${r.desc}</p>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderExperience() {
+  const mainEl = document.getElementById('timeline-main');
+  const prevEl = document.getElementById('timeline-prev');
+  if (mainEl) mainEl.innerHTML = renderTimelineRows(mainTimeline);
+  if (prevEl) prevEl.innerHTML = renderTimelineRows(prevTimeline);
+  updatePrevExpButton();
+}
+
+function updatePrevExpButton() {
+  const wrap = document.getElementById('prev-exp-wrap');
+  const trigger = document.getElementById('prev-exp-trigger');
+  const label = document.getElementById('prev-exp-label');
+  const icon = document.getElementById('prev-exp-icon');
+  if (!wrap || !trigger || !label || !icon) return;
+
+  wrap.classList.toggle('is-open', prevExpOpen);
+  trigger.setAttribute('aria-expanded', String(prevExpOpen));
+  label.textContent = prevExpOpen ? t('prev.close') : t('prev.open');
+  icon.textContent = prevExpOpen ? '↑' : '↓';
+}
+
+function togglePrevExp() {
+  prevExpOpen = !prevExpOpen;
+  updatePrevExpButton();
+}
+
+function renderStackAndCredentials() {
+  const stackGrid = document.getElementById('stack-grid');
+  if (stackGrid) {
+    stackGrid.innerHTML = stackColumns.map((col, idx) => {
+      const c = col[currentLang];
+      return `
+        <div class="stack-col reveal is-visible" style="--delay: ${idx * 70}ms;">
+          <h3 class="stack-heading">${c.title}</h3>
+          <ul class="stack-list">
+            ${c.items.map((entry) => `<li>${entry}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const eduList = document.getElementById('education-list');
+  if (eduList) {
+    eduList.innerHTML = educationData[currentLang].map((e) => `
+      <li>
+        <strong>${e.title}</strong>
+        <span class="cred-sub">${e.school}</span>
+      </li>
+    `).join('');
+  }
+
+  const langList = document.getElementById('languages-list');
+  if (langList) {
+    langList.innerHTML = languagesData[currentLang].map((l) => `
+      <li>
+        <strong>${l.name}</strong>
+        <span class="cred-sub">${l.level}</span>
+      </li>
+    `).join('');
+  }
+}
+
+function syncAriaLabels() {
+  const brandLink = document.getElementById('brand-link');
+  const mainNav = document.getElementById('main-nav');
+  const mobileNav = document.getElementById('mobile-nav');
+  const langBtn = document.getElementById('lang-toggle');
+  const themeBtn = document.getElementById('theme-toggle');
+  const mobileBtn = document.getElementById('mobile-toggle');
+  const backTopBtn = document.getElementById('back-to-top');
+
+  if (brandLink) brandLink.setAttribute('aria-label', t('aria.brand'));
+  if (mainNav) mainNav.setAttribute('aria-label', t('aria.mainNav'));
+  if (mobileNav) mobileNav.setAttribute('aria-label', t('aria.mobileNav'));
+  if (langBtn) langBtn.setAttribute('aria-label', t('aria.langToggle'));
+  if (themeBtn) themeBtn.setAttribute('aria-label', t('aria.themeToggle'));
+  if (backTopBtn) {
+    backTopBtn.setAttribute('aria-label', t('aria.backTop'));
+    backTopBtn.setAttribute('title', t('aria.backTop'));
+  }
+  if (mobileBtn) {
+    mobileBtn.setAttribute('aria-label', mobileMenuOpen ? t('aria.menuClose') : t('aria.menuOpen'));
+    mobileBtn.setAttribute('aria-expanded', String(mobileMenuOpen));
+  }
+}
+
+const FLAG_SVGS = {
+  es: `<svg viewBox="0 0 24 16" class="flag-svg"><rect width="24" height="16" rx="2" fill="#AA151B"></rect><rect y="4" width="24" height="8" fill="#F1BF00"></rect></svg>`,
+  en: `<svg viewBox="0 0 24 16" class="flag-svg"><clipPath id="uk-clip"><rect width="24" height="16" rx="2"/></clipPath><g clip-path="url(#uk-clip)"><rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3.2"/><path d="M0 0l24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0v16M0 8h24" stroke="#FFFFFF" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="2.8"/></g></svg>`
+};
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  if (i18n[lang]['meta.title']) {
+    document.title = i18n[lang]['meta.title'];
+  }
+
+  const langFlag = document.getElementById('lang-flag');
+  if (langFlag && FLAG_SVGS[lang]) langFlag.innerHTML = FLAG_SVGS[lang];
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[lang][key] !== undefined) {
+      el.textContent = i18n[lang][key];
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-html');
+    if (i18n[lang][key] !== undefined) {
+      el.innerHTML = i18n[lang][key];
+    }
+  });
+
+  const cvBtn = document.getElementById('hero-cv-btn');
+  if (cvBtn) {
+    cvBtn.setAttribute('href', lang === 'en' ? './CV_Alex_Gaibor_ATS_EN.pdf' : './CV_Alex_Gaibor_ATS.pdf');
+  }
+
+  const waMsg = lang === 'en'
+    ? 'Hi%20Alex%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20connect.'
+    : 'Hola%20Alex%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo.';
+  const waHref = 'https://wa.me/34618057946?text=' + waMsg;
+  const heroWa = document.getElementById('hero-wa-btn');
+  const contactWa = document.getElementById('contact-wa-btn');
+  if (heroWa) heroWa.setAttribute('href', waHref);
+  if (contactWa) contactWa.setAttribute('href', waHref);
+
+  const copyBtn = document.getElementById('copy-btn');
+  if (copyBtn) copyBtn.textContent = t('copy.default');
+
+  renderCases();
+  renderProjects();
+  renderExperience();
+  renderStackAndCredentials();
+  syncAriaLabels();
+}
+
+function toggleLang() {
+  setLang(currentLang === 'es' ? 'en' : 'es');
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  try {
+    localStorage.setItem('ag-theme', theme);
+  } catch (_) {}
+
+  const photo = document.getElementById('hero-photo');
+  const fallback = document.getElementById('photo-fallback');
+  if (photo) {
+    photo.style.display = 'block';
+    photo.src = theme === 'dark' ? './foto.jpg' : './foto2.jpg';
+  }
+  if (fallback) fallback.style.display = 'none';
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = current === 'dark' ? 'light' : 'dark';
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduced && typeof document.startViewTransition === 'function') {
+    document.startViewTransition(() => {
+      applyTheme(next);
+    });
+  } else {
+    document.documentElement.classList.add('theme-fading');
+    applyTheme(next);
+    setTimeout(() => {
+      document.documentElement.classList.remove('theme-fading');
+    }, 560);
+  }
+}
+
+function initTheme() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem('ag-theme');
+  } catch (_) {}
+  applyTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
+}
+
+function toggleMobileMenu() {
+  mobileMenuOpen = !mobileMenuOpen;
+  const drawer = document.getElementById('mobile-drawer');
+  if (drawer) drawer.classList.toggle('open', mobileMenuOpen);
+  syncAriaLabels();
+}
+
+function closeMobileMenu() {
+  mobileMenuOpen = false;
+  const drawer = document.getElementById('mobile-drawer');
+  if (drawer) drawer.classList.remove('open');
+  syncAriaLabels();
+}
+
+function showPhotoFallback() {
+  const photo = document.getElementById('hero-photo');
+  const fallback = document.getElementById('photo-fallback');
+  if (photo) photo.style.display = 'none';
+  if (fallback) fallback.style.display = 'flex';
+}
+
+function copyEmail() {
+  const btn = document.getElementById('copy-btn');
+  const email = 'info@alexgaibor.es';
+  const markDone = () => {
+    if (!btn) return;
+    btn.textContent = t('copy.done');
+    setTimeout(() => {
+      btn.textContent = t('copy.default');
+    }, 2000);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(markDone).catch(markDone);
+  } else {
+    markDone();
+  }
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function initMotionAndScroll() {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const backTopBtn = document.getElementById('back-to-top');
+  const heroInner = document.getElementById('hero-inner');
+  const heroSection = document.getElementById('hero-section');
+
+  // Scroll Reveal
+  if (!reduced && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal-ready');
+    const els = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06 });
+
+    els.forEach((el) => observer.observe(el));
+
+    window.addEventListener('hashchange', () => {
+      els.forEach((el) => el.classList.add('is-visible'));
+    });
+  }
+
+  // Sticky Hero subtle parallax recession + Back-to-top visibility
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      const y = window.scrollY || window.pageYOffset || 0;
+
+      if (backTopBtn) {
+        backTopBtn.classList.toggle('visible', y > 420);
+      }
+
+      if (!reduced && heroInner && heroSection && window.innerWidth > 900) {
+        const h = heroSection.offsetHeight || 640;
+        const progress = Math.min(Math.max(y / h, 0), 1);
+        const scale = 1 - progress * 0.045;
+        const opacity = 1 - progress * 0.55;
+        heroInner.style.transform = `scale(${scale.toFixed(4)})`;
+        heroInner.style.opacity = opacity.toFixed(3);
+      } else if (heroInner) {
+        heroInner.style.transform = '';
+        heroInner.style.opacity = '';
+      }
+
+      ticking = false;
+    });
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+}
+
+function initScrollSpy() {
+  const sectionIds = ['enfoque', 'casos', 'proyectos', 'trayectoria', 'stack', 'contacto'];
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  const navLinks = Array.from(document.querySelectorAll('#main-nav a, #mobile-nav a'));
+
+  const setActive = (activeId) => {
+    navLinks.forEach((link) => {
+      const target = (link.getAttribute('href') || '').replace('#', '');
+      link.classList.toggle('is-active', Boolean(activeId && target === activeId));
+    });
+  };
+
+  let spyTicking = false;
+  const updateSpy = () => {
+    if (spyTicking) return;
+    spyTicking = true;
+    window.requestAnimationFrame(() => {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      let currentId = '';
+
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
+        currentId = 'contacto';
+      } else {
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 180) {
+            currentId = sec.id;
+          }
+        }
+      }
+
+      setActive(currentId);
+      spyTicking = false;
+    });
+  };
+
+  window.addEventListener('scroll', updateSpy, { passive: true });
+  window.addEventListener('resize', updateSpy, { passive: true });
+  updateSpy();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  setLang('es');
+  initMotionAndScroll();
+  initScrollSpy();
+});
+  </script>
+</body>
+</html>

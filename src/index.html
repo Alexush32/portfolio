@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Gaibor Játiva — GenAI, Sistemas &amp; Diseño</title>
+  <meta name="description" content="Alex Gaibor Játiva (alexgaibor.es) — Adopción de IA Generativa, Google Cloud Platform, operaciones y diseño de producto digital." />
+  <meta property="og:title" content="Alex Gaibor Játiva — GenAI, Sistemas &amp; Diseño" />
+  <meta property="og:description" content="IA Generativa, Cloud, sistemas operativos y diseño web. Barcelona." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alexgaibor.es/" />
+
+  <!-- Favicon SVG limpio (AG en carbón + filo cobre) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141311'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23E29572' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Montserrat,Avenir Next,sans-serif' font-size='25' font-weight='800' fill='%23F2ECE4'%3EAG%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Montserrat (300-800 + itálica para acentos, 0% serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <!-- INLINE_CSS -->
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HEADER                                                             -->
+  <!-- ===================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a id="brand-link" href="#top" class="brand" aria-label="Inicio — Alex Gaibor">
+          Alex <span class="brand-accent">Gaibor</span>
+        </a>
+
+        <div class="header-right">
+          <nav id="main-nav" class="nav-links" aria-label="Navegación principal">
+            <a href="#enfoque" data-i18n="nav.enfoque">Enfoque</a>
+            <a href="#casos" data-i18n="nav.casos">Casos</a>
+            <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
+            <a href="#trayectoria" data-i18n="nav.trayectoria">Trayectoria</a>
+            <a href="#stack" data-i18n="nav.stack">Stack</a>
+            <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+          </nav>
+
+          <div class="header-controls">
+            <button type="button" id="lang-toggle" class="icon-btn lang-btn" onclick="toggleLang()" aria-label="Cambiar idioma" title="ES / EN">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18"></path>
+                <path d="M12 3a14 14 0 0 1 0 18"></path>
+                <path d="M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+              <span id="lang-flag" class="flag-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 16" class="flag-svg">
+                  <rect width="24" height="16" rx="2" fill="#AA151B"></rect>
+                  <rect y="4" width="24" height="8" fill="#F1BF00"></rect>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" id="theme-toggle" class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema claro u oscuro" title="Claro / Oscuro">
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <button type="button" id="mobile-toggle" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav id="mobile-nav" class="mobile-drawer-nav" aria-label="Navegación móvil">
+          <a href="#enfoque" onclick="closeMobileMenu()" data-i18n="nav.enfoque">Enfoque</a>
+          <a href="#casos" onclick="closeMobileMenu()" data-i18n="nav.casos">Casos</a>
+          <a href="#proyectos" onclick="closeMobileMenu()" data-i18n="nav.proyectos">Proyectos</a>
+          <a href="#trayectoria" onclick="closeMobileMenu()" data-i18n="nav.trayectoria">Trayectoria</a>
+          <a href="#stack" onclick="closeMobileMenu()" data-i18n="nav.stack">Stack</a>
+          <a href="#contacto" onclick="closeMobileMenu()" data-i18n="nav.contacto">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO (STICKY CURTAIN PARALLAX · BAND A)                          -->
+    <!-- =================================================================== -->
+    <section id="hero-section" class="hero band-primary">
+      <div class="hero-warm-wash" aria-hidden="true"></div>
+      <div id="hero-inner" class="container hero-parallax-inner">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-kicker" data-i18n="hero.kicker">Barcelona · Híbrido / Remoto</div>
+
+            <h1 class="hero-title">Alex Gaibor Játiva</h1>
+
+            <p class="hero-role" data-i18n-html="hero.role">
+              IA Generativa, Cloud y <em class="accent-italic">adopción real</em> en operaciones.
+            </p>
+
+            <p class="hero-desc" data-i18n="hero.desc">
+              Conecto ingeniería en Google Cloud y GenAI con diseño visual y trabajo diario de equipos. De sistemas complejos a herramientas claras.
+            </p>
+
+            <div class="hero-actions">
+              <a id="hero-email-btn" href="mailto:info@alexgaibor.es" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-10 6L2 7"></path>
+                </svg>
+                <span data-i18n="hero.emailBtn">Enviar Email</span>
+              </a>
+
+              <a id="hero-wa-btn" href="https://wa.me/34618057946?text=Hola%20Alex%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener noreferrer" class="btn-secondary glass-surface">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                <span data-i18n="hero.waBtn">WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="hero-sublinks">
+              <a id="hero-cv-btn" href="./CV_Alex_Gaibor_ATS.pdf" download class="link-editorial" data-i18n="hero.cvBtn">
+                Descargar CV (PDF) ↓
+              </a>
+              <a href="https://www.linkedin.com/in/alex-gaibor" target="_blank" rel="noopener noreferrer" class="link-editorial">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                <span>LinkedIn ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-photo-wrap">
+            <div class="photo-frame-accent">
+              <div class="photo-inner">
+                <img id="hero-photo" src="./foto.jpg" class="hero-photo" alt="Alex Gaibor Játiva" onerror="showPhotoFallback()" />
+                <div id="photo-fallback" class="photo-fallback" aria-hidden="true">
+                  <span class="monogram">AG</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CONTENIDO QUE SUBE SOBRE EL HERO (CURTAIN WRAPPER)                  -->
+    <!-- =================================================================== -->
+    <div class="curtain-stack">
+
+      <!-- 3. ENFOQUE (BAND B · CLARO EN MODO OSCURO) -->
+      <section id="enfoque" class="section band-contrast curtain-lead">
+        <div class="band-wash" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title" data-i18n-html="s1.title">
+              Criterio técnico, diseño y <em class="accent-italic">personas</em>.
+            </h2>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-col reveal" style="--delay: 0ms;">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="5" r="2.5"></circle>
+                  <circle cx="5.5" cy="17.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="17.5" r="2.5"></circle>
+                  <path d="M10.8 7.2 6.8 15.2M13.2 7.2l4 8M8 17.5h8"></path>
+                </svg>
+              </div>
+              <h3 class="pillar-title" data-i18n="s1.p1.title">Adopción de GenAI</h3>
+              <p class="pillar-desc" data-i18n="s1.p1.desc">
+                Llevo sistemas multi-agente al trabajo diario con formación práctica, comunicación clara y cero fricción innecesaria.
+              </p>
+            </article>
+            <article class="pillar-col reveal" style="--delay: 80ms;">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+                  <path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"></path>
+                  <path d="m10 12 1.5 1.5 3-3"></path>
+                </svg>
+              </div>
+              <h3 class="pillar-title" data-i18n="s1.p2.title">Cloud &amp; Validación</h3>
+              <p class="pillar-desc" data-i18n="s1.p2.desc">
+                Prompting, grounding, testeo de APIs y operativa directa en GCP: Vertex AI, BigQuery, buckets y cuentas de servicio.
+              </p>
+            </article>
+            <article class="pillar-col reveal" style="--delay: 160ms;">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3.5" y="4" width="7.5" height="7" rx="1.5"></rect>
+                  <rect x="13" y="4" width="7.5" height="4.5" rx="1.5"></rect>
+                  <rect x="13" y="10.5" width="7.5" height="9.5" rx="1.5"></rect>
+                  <rect x="3.5" y="13" width="7.5" height="7" rx="1.5"></rect>
+                </svg>
+              </div>
+              <h3 class="pillar-title" data-i18n="s1.p3.title">Sistemas &amp; Producto</h3>
+              <p class="pillar-desc" data-i18n="s1.p3.desc">
+                Más de 7 años en operaciones (Konecta, UK e India) más diseño web, eventos y conversión de hojas de cálculo en apps con IA.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CASOS EN PRODUCCIÓN (BAND A · FONDO PARALLAX FIJO) -->
+      <section id="casos" class="section band-primary parallax-backdrop">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title" data-i18n-html="s2.title">
+              Casos en <em class="accent-italic">producción</em>.
+            </h2>
+          </div>
+
+          <div id="cases-container" class="cases-list reveal"></div>
+        </div>
+      </section>
+
+      <!-- 5. PROYECTOS PERSONALES (BAND B · CLARO EN MODO OSCURO) -->
+      <section id="proyectos" class="section band-contrast">
+        <div class="band-wash" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title" data-i18n-html="sProj.title">
+              Webs, diseño y <em class="accent-italic">construcción propia</em>.
+            </h2>
+            <p class="section-lead" data-i18n="sProj.lead">
+              Proyectos independientes de diseño web, identidad para eventos y herramientas creadas con IA.
+            </p>
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6. TRAYECTORIA (BAND A · OSCURO EN MODO OSCURO) -->
+      <section id="trayectoria" class="section band-primary">
+        <div class="band-wash" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title" data-i18n-html="s3.title">
+              De la operación a la <em class="accent-italic">IA</em>.
+            </h2>
+          </div>
+
+          <div id="timeline-main" class="timeline-list reveal"></div>
+
+          <div id="prev-exp-wrap" class="prev-exp-wrap reveal">
+            <div class="prev-exp-row">
+              <span class="prev-exp-spacer" aria-hidden="true"></span>
+              <button type="button" id="prev-exp-trigger" class="prev-exp-link" onclick="togglePrevExp()" aria-expanded="false">
+                <span id="prev-exp-label">Explorar trayectoria previa (2017 – 2024)</span>
+                <span id="prev-exp-icon" class="prev-exp-icon">↓</span>
+              </button>
+            </div>
+            <div class="prev-exp-body">
+              <div id="timeline-prev" class="prev-exp-inner"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. STACK & CREDENCIALES (BAND B · CLARO EN MODO OSCURO) -->
+      <section id="stack" class="section band-contrast">
+        <div class="band-wash" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-title" data-i18n-html="s4.title">
+              Herramientas y <em class="accent-italic">base</em>.
+            </h2>
+          </div>
+
+          <div id="stack-grid" class="stack-grid"></div>
+
+          <div class="credentials-grid reveal">
+            <div>
+              <h3 class="credentials-heading" data-i18n="s4.certsTitle">Certificaciones</h3>
+              <ul class="credentials-list">
+                <li>Generative AI Leader Certification</li>
+                <li>Gen AI: Navigate the Landscape</li>
+                <li>Gen AI: Unlock Foundational Concepts</li>
+                <li>Gen AI: Beyond the Chatbot</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="credentials-heading" data-i18n="s4.eduTitle">Formación</h3>
+              <ul id="education-list" class="credentials-list"></ul>
+            </div>
+
+            <div>
+              <h3 class="credentials-heading" data-i18n="s4.langTitle">Idiomas</h3>
+              <ul id="languages-list" class="credentials-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CONTACTO + FOOTER VISTOSO (BAND A · PARALLAX FIJO DE CIERRE) -->
+      <section id="contacto" class="contact-section band-primary parallax-backdrop">
+        <div class="container">
+          <div class="contact-band-accent reveal">
+            <div class="contact-band glass-surface">
+              <div class="section-head contact-head">
+                <h2 class="section-title" data-i18n-html="s5.title">
+                  ¿Hablamos?
+                </h2>
+                <p class="section-lead" data-i18n="s5.lead">
+                  Disponible para proyectos de IA Generativa, operaciones y producto digital.
+                </p>
+              </div>
+
+              <div class="contact-cta-row">
+                <a href="mailto:info@alexgaibor.es" class="btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-10 6L2 7"></path>
+                  </svg>
+                  <span data-i18n="s5.emailBtn">Escribir por Email</span>
+                </a>
+
+                <a id="contact-wa-btn" href="https://wa.me/34618057946?text=Hola%20Alex%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener noreferrer" class="btn-secondary glass-surface">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                  </svg>
+                  <span data-i18n="s5.waBtn">WhatsApp</span>
+                </a>
+              </div>
+
+              <div class="contact-email-row">
+                <a href="mailto:info@alexgaibor.es" class="contact-email-link">info@alexgaibor.es</a>
+                <button type="button" id="copy-btn" class="copy-inline glass-surface" onclick="copyEmail()">Copiar email</button>
+              </div>
+
+              <div class="contact-links">
+                <a href="https://www.linkedin.com/in/alex-gaibor" target="_blank" rel="noopener noreferrer" class="inline-icon-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                  <span>linkedin.com/in/alex-gaibor ↗</span>
+                </a>
+                <a href="tel:+34618057946">+34 618 057 946</a>
+                <a href="./CV_Alex_Gaibor_ATS.pdf" download data-i18n="s5.cvEs">CV Español (PDF) ↓</a>
+                <a href="./CV_Alex_Gaibor_ATS_EN.pdf" download data-i18n="s5.cvEn">English Resume (PDF) ↓</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER VISTOSO -->
+      <footer class="site-footer band-primary">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand-block">
+              <div class="footer-wordmark">Alex <span class="brand-accent">Gaibor</span></div>
+              <p class="footer-tagline" data-i18n="footer.tagline">
+                IA Generativa, sistemas claros y dirección visual desde Barcelona.
+              </p>
+            </div>
+
+            <div class="footer-cols">
+              <div class="footer-col">
+                <span class="footer-col-title" data-i18n="footer.navTitle">Mapa</span>
+                <a href="#enfoque" data-i18n="nav.enfoque">Enfoque</a>
+                <a href="#casos" data-i18n="nav.casos">Casos</a>
+                <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
+                <a href="#trayectoria" data-i18n="nav.trayectoria">Trayectoria</a>
+                <a href="#stack" data-i18n="nav.stack">Stack</a>
+              </div>
+
+              <div class="footer-col">
+                <span class="footer-col-title" data-i18n="footer.directTitle">Directo</span>
+                <a href="mailto:info@alexgaibor.es">info@alexgaibor.es</a>
+                <a href="https://www.linkedin.com/in/alex-gaibor" target="_blank" rel="noopener noreferrer" class="inline-icon-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                  <span>LinkedIn ↗</span>
+                </a>
+                <a href="./CV_Alex_Gaibor_ATS.pdf" download data-i18n="s5.cvEs">CV Español (PDF) ↓</a>
+                <a href="./CV_Alex_Gaibor_ATS_EN.pdf" download data-i18n="s5.cvEn">English Resume (PDF) ↓</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© 2026 Alex Gaibor Játiva · alexgaibor.es</span>
+            <span data-i18n="footer.loc">Barcelona, España</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top" onclick="scrollToTop()" aria-label="Volver al inicio" title="Volver al inicio">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <!-- INLINE_JS -->
+</body>
+</html>
