@@ -25,5 +25,5 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./alexgaibor.es/
-          server-dir: /httpdocs/
+          server-dir: /alexgaibor.es/
           protocol: ftp
