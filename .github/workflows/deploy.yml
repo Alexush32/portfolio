@@ -1,0 +1,29 @@
+name: Deploy a Hostalia (alexgaibor.es)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "alexgaibor.es/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Subir alexgaibor.es a Hostalia
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Subir archivos por FTP a Hostalia
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./alexgaibor.es/
+          server-dir: /httpdocs/
+          protocol: ftp
